@@ -1,0 +1,32 @@
+{
+  "name": "oddsapi-historical-fetcher",
+  "version": "1.0.0",
+  "description": "Fetch historical closing odds from The Odds API and export to CSV",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js start",
+    "fetch": "node dist/index.js fetch",
+    "status": "node dist/index.js status",
+    "dev": "tsx src/index.ts start",
+    "test:nfl": "node dist/index.js fetch nfl --reset --start-date 2024-09-01T00:00:00Z --end-date 2024-09-08T00:00:00Z",
+    "test:nba": "node dist/index.js fetch nba --reset --start-date 2024-10-01T00:00:00Z --end-date 2024-10-08T00:00:00Z",
+    "test:mlb": "node dist/index.js fetch mlb --reset --start-date 2024-06-01T00:00:00Z --end-date 2024-06-08T00:00:00Z"
+  },
+  "keywords": ["odds-api", "sports", "historical"],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "csv-stringify": "^6.5.2",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
